@@ -41,7 +41,7 @@ I like to keep my software consistent and uniform, which is why I try to use the
 
 ## How to install
 
-Simply download the latest [release](https://github.com/VictorPLopes/OneDark-Pro-Chromium/releases) and save it to Starship's configuration directory, usually located at `~/.config/`. Optionally backup your current `starship.toml` file before replacing it with the one you just downloaded.
+Simply download the latest [release](https://github.com/VictorPLopes/OneDark-Pro-Starship/releases) and save it to Starship's configuration directory, usually located at `~/.config/`. Optionally backup your current `starship.toml` file before replacing it with the one you just downloaded.
 
 ## Support me
 
