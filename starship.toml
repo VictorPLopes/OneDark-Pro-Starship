@@ -27,6 +27,24 @@ $gradle\
 $julia\
 $nim\
 $scala\
+$bun\
+$deno\
+$zig\
+$crystal\
+$dart\
+$erlang\
+$gleam\
+$haxe\
+$lua\
+$mojo\
+$ocaml\
+$odin\
+$perl\
+$purescript\
+$rlang\
+$ruby\
+$swift\
+$typst\
 [](fg:color_green bg:color_cyan)\
 $docker_context\
 [ ](color_cyan)\
@@ -57,9 +75,9 @@ color_cyan = '#56b6c2'
 color_orange = '#d19a66'
 syntax_fg = '#abb2bf'
 syntax_bg = '#282c34'
-color_bg2 = '#665c54'
+color_bg2 = '#2c313c' # line highlight, from the One Dark Pro VSCode theme.
 syntax_gutter = '#647382'
-syntax_accent = '#528cff'
+syntax_accent = '#528bff' # cursor/accent, from the One Dark Pro VSCode theme.
 
 # Module that displays the current OS.
 [os]
@@ -69,22 +87,31 @@ format = '[ $symbol ]($style)'
 
 # Sets custom symbols for each OS.
 [os.symbols]
+AlmaLinux = ""
 Alpine = ""
 Amazon = ""
 Android = "󰀲"
+AOSC = ""
 Arch = ""
+Artix = ""
+CachyOS = ""
 CentOS = ""
 Debian = "󰣚"
+Elementary = ""
 EndeavourOS = ""
 Fedora = "󰣛"
 FreeBSD = "󰣠"
+Garuda = ""
 Gentoo = "󰣨"
 Illumos = ""
+Kali = ""
+KDENeon = ""
 Linux = "󰌽"
 Macos = "󰀵"
 Manjaro = "󱘊"
 Mint = "󰣭"
 NixOS = "󱄅"
+Nobara = ""
 OpenBSD = ""
 openSUSE = ""
 Pop = ""
@@ -92,11 +119,14 @@ Raspbian = ""
 Redhat = "󱄛"
 RedHatEnterprise = "󱄛"
 Redox = "R"
+RockyLinux = ""
 Solus = ""
 SUSE = ""
 Ubuntu = "󰕈"
-Unknown = ""
+Void = ""
 Windows = "󰍲"
+Zorin = ""
+Unknown = ""
 
 # Module that displays the current username.
 [username]
@@ -128,7 +158,7 @@ format = '[[ $symbol $branch ](fg:syntax_bg bg:color_yellow)]($style)'
 
 # Module that displays the current git status.
 [git_status]
-style = "bg:color_green"
+style = "bg:color_yellow"
 format = '[[($all_status$ahead_behind )](fg:syntax_bg bg:color_yellow)]($style)'
 
 # Language specific modules
@@ -212,11 +242,86 @@ symbol = " "
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
+[bun]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[deno]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[zig]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[crystal]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[dart]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[erlang]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[gleam]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[haxe]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[lua]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[ocaml]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[perl]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[purescript]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[ruby]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[swift]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[typst]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
 # Module that displays the docker context.
 [docker_context]
 symbol = " "
-style = "bg:mono3"
-format = '[[ $symbol( $context) ](fg:syntax_fg bg:mono3)]($style)'
+style = "bg:color_cyan"
+format = '[[ $symbol( $context) ](fg:syntax_bg bg:color_cyan)]($style)'
 
 # Module that fills the space between the left and right segments.
 [fill]
@@ -225,7 +330,7 @@ symbol = " "
 # Module that displays the time.
 [time]
 disabled = false # Disabled by default
-use_12hr = true # Disable for 24h format without seconds
+use_12hr = false # Enable for 12h format
 style = "bg:mono4"
 format = '[[ 󰥔 $time ](fg:syntax_fg bg:mono4)]($style)'
 
