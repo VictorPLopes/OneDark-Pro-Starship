@@ -2,15 +2,15 @@
 
 # Configures the format of the prompt.
 format = """
-[](color_red0)\
+[](color_red)\
 $os\
 $username\
-[](bg:color_orange fg:color_red0)\
+[](bg:color_yellow fg:color_red)\
 $directory\
-[](fg:color_orange bg:color_yellow)\
+[](fg:color_yellow bg:color_bright_yellow)\
 $git_branch\
 $git_status\
-[](fg:color_yellow bg:color_green)\
+[](fg:color_bright_yellow bg:color_green)\
 $c\
 $dotnet\
 $rust\
@@ -49,10 +49,10 @@ $typst\
 $docker_context\
 [ ](color_cyan)\
 $fill\
-([ ](mono4)\
+([ ](mono5)\
 $time\
 $battery\
-[](mono4))\
+[](mono5))\
 $line_break$character"""
 
 # Sets the palette to "one_dark".
@@ -60,29 +60,36 @@ palette = 'one_dark'
 
 # Sets the colors of the "one_dark" palette.
 [palettes.one_dark]
-mono0 = '#d7dae0' # terminal white, from the One Dark Pro VSCode theme.
-mono1 = '#abb2bf' # syntax_fg.
+mono0 = '#d7dae0'                # terminal white, from the One Dark Pro VSCode theme.
+mono1 = '#abb2bf'                # syntax_fg.
 mono2 = '#828997'
 mono3 = '#5c6370'
-mono4 = '#3f4451' # terminal black, from the One Dark Pro VSCode theme.
-color_red0 = '#e06c75'
-color_red1 = '#be5046'
-color_green = '#98c379'
-color_yellow = '#e5c07b'
-color_blue = '#61afef'
-color_purple = '#c678dd'
-color_cyan = '#56b6c2'
-color_orange = '#d19a66'
+mono4 = '#4f5666'
+mono5 = '#3f4451'                # terminal black, from the One Dark Pro VSCode theme.
+color_blue = "#4aa5f0"
+color_bright_blue = "#4dc4ff"
+color_bright_cyan = "#4cd1e0"
+color_bright_green = "#a5e075"
+color_bright_magenta = "#de73ff"
+color_bright_red = "#ff616e"
+color_bright_white = "#e6e6e6"
+color_bright_yellow = "#f0a45d"
+color_cyan = "#42b3c2"
+color_green = "#8cc265"
+color_magenta = "#c162de"
+color_red = "#e05561"
+color_white = "#d7dae0"
+color_yellow = "#d18f52"
 syntax_fg = '#abb2bf'
 syntax_bg = '#282c34'
-color_bg2 = '#2c313c' # line highlight, from the One Dark Pro VSCode theme.
+color_bg2 = '#2c313c'            # line highlight, from the One Dark Pro VSCode theme.
 syntax_gutter = '#647382'
-syntax_accent = '#528bff' # cursor/accent, from the One Dark Pro VSCode theme.
+syntax_accent = '#528bff'        # cursor/accent, from the One Dark Pro VSCode theme.
 
 # Module that displays the current OS.
 [os]
-disabled = false # Disabled by default
-style = "bg:color_red0 fg:syntax_bg"
+disabled = false                    # Disabled by default
+style = "bg:color_red fg:syntax_bg"
 format = '[ $symbol ]($style)'
 
 # Sets custom symbols for each OS.
@@ -131,13 +138,13 @@ Unknown = ""
 # Module that displays the current username.
 [username]
 show_always = true
-style_user = "bold bg:color_red0 fg:syntax_bg"
-style_root = "bold italic bg:color_red0 fg:syntax_bg"
+style_user = "bold bg:color_red fg:syntax_bg"
+style_root = "bold italic bg:color_red fg:syntax_bg"
 format = '[ $user ]($style)'
 
 # Module that displays the current directory.
 [directory]
-style = "italic fg:syntax_bg bg:color_orange"
+style = "italic fg:syntax_bg bg:color_yellow"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -153,13 +160,13 @@ truncation_symbol = "…/"
 # Module that displays the current git branch.
 [git_branch]
 symbol = ""
-style = "bg:color_yellow"
-format = '[[ $symbol $branch ](fg:syntax_bg bg:color_yellow)]($style)'
+style = "bg:color_bright_yellow"
+format = '[[ $symbol $branch ](fg:syntax_bg bg:color_bright_yellow)]($style)'
 
 # Module that displays the current git status.
 [git_status]
-style = "bg:color_yellow"
-format = '[[($all_status$ahead_behind )](fg:syntax_bg bg:color_yellow)]($style)'
+style = "bg:color_bright_yellow"
+format = '[[($all_status$ahead_behind )](fg:syntax_bg bg:color_bright_yellow)]($style)'
 
 # Language specific modules
 [nodejs]
@@ -329,10 +336,10 @@ symbol = " "
 
 # Module that displays the time.
 [time]
-disabled = false # Disabled by default
-use_12hr = false # Enable for 12h format
-style = "bg:mono4"
-format = '[[ 󰥔 $time ](fg:syntax_fg bg:mono4)]($style)'
+disabled = false                                        # Disabled by default
+use_12hr = false                                        # Enable for 12h format
+style = "bg:mono5"
+format = '[[ 󰥔 $time ](fg:syntax_fg bg:mono5)]($style)'
 
 # Module that displays the battery level and status.
 [battery]
@@ -341,60 +348,60 @@ format = '[$symbol $percentage ]($style)'
 # Battery symbols and colors for each threshold.
 [[battery.display]]
 threshold = 10
-style = "bold bg:mono4 fg:color_red1"
+style = "bold bg:mono5 fg:color_bright_red"
 discharging_symbol = "󰁺"
 charging_symbol = "󰢜"
 
 [[battery.display]]
 threshold = 20
-style = "bold bg:mono4 fg:color_red0"
+style = "bold bg:mono5 fg:color_red"
 discharging_symbol = "󰁻"
 charging_symbol = "󰂆"
 
 [[battery.display]]
 threshold = 30
-style = "bold bg:mono4 fg:color_yellow"
+style = "bold bg:mono5 fg:color_bright_yellow"
 discharging_symbol = "󰁼"
 charging_symbol = "󰂇"
 
 [[battery.display]]
 threshold = 40
-style = "bold bg:mono4 fg:color_yellow"
+style = "bold bg:mono5 fg:color_bright_yellow"
 discharging_symbol = "󰁽"
 charging_symbol = "󰂈"
 
 [[battery.display]]
 threshold = 50
-style = "bold bg:mono4 fg:color_yellow"
+style = "bold bg:mono5 fg:color_bright_yellow"
 discharging_symbol = "󰁾"
 charging_symbol = "󰢝"
 
 [[battery.display]]
 threshold = 60
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰁿"
 charging_symbol = "󰂉"
 
 [[battery.display]]
 threshold = 70
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰂀"
 charging_symbol = "󰢞"
 
 [[battery.display]]
 threshold = 80
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰂁"
 charging_symbol = "󰂊"
 
 [[battery.display]]
 threshold = 90
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰂂"
 charging_symbol = "󰂋"
 
 [[battery.display]]
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰁹"
 charging_symbol = "󰂅"
 threshold = 100
@@ -402,8 +409,8 @@ threshold = 100
 # New line character
 [character]
 success_symbol = '[󰅂](bold fg:syntax_accent)'
-error_symbol = '[](bold fg:color_red1)'
+error_symbol = '[](bold fg:color_bright_red)'
 vimcmd_symbol = '[󰅁](bold fg:syntax_accent)'
-vimcmd_replace_one_symbol = '[󰅁](bold fg:color_purple)'
-vimcmd_replace_symbol = '[󰅁](bold fg:color_purple)'
-vimcmd_visual_symbol = '[󰅁](bold fg:color_yellow)'
+vimcmd_replace_one_symbol = '[󰅁](bold fg:color_magenta)'
+vimcmd_replace_symbol = '[󰅁](bold fg:color_magenta)'
+vimcmd_visual_symbol = '[󰅁](bold fg:color_bright_yellow)'
