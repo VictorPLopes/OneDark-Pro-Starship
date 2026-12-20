@@ -165,6 +165,7 @@ truncation_symbol = "…/"
 "Music" = "󰝚"
 "Pictures" = ""
 "Developer" = "󰲋"
+"Dev" = "󰲋"
 
 # Module that displays the current git branch.
 [git_branch]
