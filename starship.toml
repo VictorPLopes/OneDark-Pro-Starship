@@ -2,15 +2,16 @@
 
 # Configures the format of the prompt.
 format = """
-[](color_red0)\
+[](color_red)\
 $os\
 $username\
-[](bg:color_orange fg:color_red0)\
+[](bg:color_yellow fg:color_red)\
 $directory\
-[](fg:color_orange bg:color_yellow)\
+[](fg:color_yellow bg:color_bright_yellow)\
 $git_branch\
 $git_status\
-[](fg:color_yellow bg:color_green)\
+$git_metrics\
+[](fg:color_bright_yellow bg:color_green)\
 $c\
 $dotnet\
 $rust\
@@ -27,14 +28,38 @@ $gradle\
 $julia\
 $nim\
 $scala\
+$bun\
+$deno\
+$zig\
+$crystal\
+$dart\
+$erlang\
+$gleam\
+$haxe\
+$lua\
+$mojo\
+$ocaml\
+$odin\
+$perl\
+$purescript\
+$rlang\
+$ruby\
+$swift\
+$typst\
+$solidity\
+$cobol\
+$fennel\
+$fortran\
+$package\
 [](fg:color_green bg:color_cyan)\
 $docker_context\
 [ ](color_cyan)\
 $fill\
-([ ](mono4)\
+([ ](mono5)\
+$cmd_duration\
 $time\
 $battery\
-[](mono4))\
+[](mono5))\
 $line_break$character"""
 
 # Sets the palette to "one_dark".
@@ -42,49 +67,66 @@ palette = 'one_dark'
 
 # Sets the colors of the "one_dark" palette.
 [palettes.one_dark]
-mono0 = '#d7dae0' # terminal white, from the One Dark Pro VSCode theme.
-mono1 = '#abb2bf' # syntax_fg.
+mono0 = '#d7dae0'                # terminal white, from the One Dark Pro VSCode theme.
+mono1 = '#abb2bf'                # syntax_fg.
 mono2 = '#828997'
 mono3 = '#5c6370'
-mono4 = '#3f4451' # terminal black, from the One Dark Pro VSCode theme.
-color_red0 = '#e06c75'
-color_red1 = '#be5046'
-color_green = '#98c379'
-color_yellow = '#e5c07b'
-color_blue = '#61afef'
-color_purple = '#c678dd'
-color_cyan = '#56b6c2'
-color_orange = '#d19a66'
+mono4 = '#4f5666'
+mono5 = '#3f4451'                # terminal black, from the One Dark Pro VSCode theme.
+color_blue = "#4aa5f0"
+color_bright_blue = "#4dc4ff"
+color_bright_cyan = "#4cd1e0"
+color_bright_green = "#a5e075"
+color_bright_magenta = "#de73ff"
+color_bright_red = "#ff616e"
+color_bright_white = "#e6e6e6"
+color_bright_yellow = "#f0a45d"
+color_cyan = "#42b3c2"
+color_green = "#8cc265"
+color_magenta = "#c162de"
+color_red = "#e05561"
+color_white = "#d7dae0"
+color_yellow = "#d18f52"
 syntax_fg = '#abb2bf'
 syntax_bg = '#282c34'
-color_bg2 = '#665c54'
+color_bg2 = '#2c313c'            # line highlight, from the One Dark Pro VSCode theme.
 syntax_gutter = '#647382'
-syntax_accent = '#528cff'
+syntax_accent = '#528bff'        # cursor/accent, from the One Dark Pro VSCode theme.
 
 # Module that displays the current OS.
 [os]
-disabled = false # Disabled by default
-style = "bg:color_red0 fg:syntax_bg"
+disabled = false                    # Disabled by default
+style = "bg:color_red fg:syntax_bg"
 format = '[ $symbol ]($style)'
 
 # Sets custom symbols for each OS.
 [os.symbols]
+AlmaLinux = ""
 Alpine = ""
 Amazon = ""
 Android = "󰀲"
+AOSC = ""
 Arch = ""
+Artix = ""
+Bazzite = ""
+CachyOS = ""
 CentOS = ""
 Debian = "󰣚"
+Elementary = ""
 EndeavourOS = ""
 Fedora = "󰣛"
 FreeBSD = "󰣠"
+Garuda = ""
 Gentoo = "󰣨"
 Illumos = ""
+Kali = ""
+KDENeon = ""
 Linux = "󰌽"
 Macos = "󰀵"
 Manjaro = "󱘊"
 Mint = "󰣭"
 NixOS = "󱄅"
+Nobara = ""
 OpenBSD = ""
 openSUSE = ""
 Pop = ""
@@ -92,44 +134,55 @@ Raspbian = ""
 Redhat = "󱄛"
 RedHatEnterprise = "󱄛"
 Redox = "R"
+RockyLinux = ""
 Solus = ""
 SUSE = ""
 Ubuntu = "󰕈"
-Unknown = ""
+Uos = ""
+Void = ""
 Windows = "󰍲"
+Zorin = ""
+Unknown = ""
 
 # Module that displays the current username.
 [username]
 show_always = true
-style_user = "bold bg:color_red0 fg:syntax_bg"
-style_root = "bold italic bg:color_red0 fg:syntax_bg"
+style_user = "bold bg:color_red fg:syntax_bg"
+style_root = "bold italic bg:color_red fg:syntax_bg"
 format = '[ $user ]($style)'
 
 # Module that displays the current directory.
 [directory]
-style = "italic fg:syntax_bg bg:color_orange"
+style = "italic fg:syntax_bg bg:color_yellow"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
 # Sets the custom symbols for directories.
 [directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = "󰝚 "
-"Pictures" = " "
-"Developer" = "󰲋 "
+"Documents" = "󰈙"
+"Downloads" = ""
+"Music" = "󰝚"
+"Pictures" = ""
+"Developer" = "󰲋"
 
 # Module that displays the current git branch.
 [git_branch]
 symbol = ""
-style = "bg:color_yellow"
-format = '[[ $symbol $branch ](fg:syntax_bg bg:color_yellow)]($style)'
+style = "bg:color_bright_yellow"
+format = '[[ $symbol $branch ](fg:syntax_bg bg:color_bright_yellow)]($style)'
 
 # Module that displays the current git status.
 [git_status]
-style = "bg:color_green"
-format = '[[($all_status$ahead_behind )](fg:syntax_bg bg:color_yellow)]($style)'
+style = "bg:color_bright_yellow"
+format = '[[($all_status$ahead_behind )](fg:syntax_bg bg:color_bright_yellow)]($style)'
+
+# Module that displays the number of added/deleted lines in the git repo.
+[git_metrics]
+disabled = false
+added_style = "bold fg:syntax_bg bg:color_bright_yellow"
+deleted_style = "bold fg:syntax_bg bg:color_bright_yellow"
+format = '([+$added ]($added_style))([-$deleted ]($deleted_style))'
 
 # Language specific modules
 [nodejs]
@@ -138,7 +191,7 @@ style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [c]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
@@ -158,76 +211,183 @@ style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [php]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [java]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [kotlin]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [haskell]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [python]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [elixir]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [elm]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [gradle]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [julia]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [nim]
-symbol = "󰆥 "
+symbol = "󰆥"
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [scala]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
+[bun]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[deno]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[zig]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[crystal]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[dart]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[erlang]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[gleam]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[haxe]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[lua]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[ocaml]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[perl]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[purescript]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[ruby]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[swift]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[typst]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[solidity]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[cobol]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[fennel]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[fortran]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+# Module that displays the current package version (package.json / *.csproj / Cargo.toml).
+[package]
+symbol = "󰏓"
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
 # Module that displays the docker context.
 [docker_context]
-symbol = " "
-style = "bg:mono3"
-format = '[[ $symbol( $context) ](fg:syntax_fg bg:mono3)]($style)'
+symbol = ""
+style = "bg:color_cyan"
+format = '[[ $symbol( $context) ](fg:syntax_bg bg:color_cyan)]($style)'
 
 # Module that fills the space between the left and right segments.
 [fill]
 symbol = " "
 
+# Module that displays how long the last command took.
+[cmd_duration]
+min_time = 2000                                                      # Only show for commands slower than this (ms)
+style = "bg:mono5"
+format = '[[  $duration ](fg:color_bright_yellow bg:mono5)]($style)'
+
 # Module that displays the time.
 [time]
-disabled = false # Disabled by default
-use_12hr = true # Disable for 24h format without seconds
-style = "bg:mono4"
-format = '[[ 󰥔 $time ](fg:syntax_fg bg:mono4)]($style)'
+disabled = false                                        # Disabled by default
+use_12hr = false                                         # Enable for 12h format
+style = "bg:mono5"
+format = '[[ 󰥔 $time ](fg:syntax_fg bg:mono5)]($style)'
 
 # Module that displays the battery level and status.
 [battery]
@@ -236,60 +396,60 @@ format = '[$symbol $percentage ]($style)'
 # Battery symbols and colors for each threshold.
 [[battery.display]]
 threshold = 10
-style = "bold bg:mono4 fg:color_red1"
+style = "bold bg:mono5 fg:color_bright_red"
 discharging_symbol = "󰁺"
 charging_symbol = "󰢜"
 
 [[battery.display]]
 threshold = 20
-style = "bold bg:mono4 fg:color_red0"
+style = "bold bg:mono5 fg:color_red"
 discharging_symbol = "󰁻"
 charging_symbol = "󰂆"
 
 [[battery.display]]
 threshold = 30
-style = "bold bg:mono4 fg:color_yellow"
+style = "bold bg:mono5 fg:color_bright_yellow"
 discharging_symbol = "󰁼"
 charging_symbol = "󰂇"
 
 [[battery.display]]
 threshold = 40
-style = "bold bg:mono4 fg:color_yellow"
+style = "bold bg:mono5 fg:color_bright_yellow"
 discharging_symbol = "󰁽"
 charging_symbol = "󰂈"
 
 [[battery.display]]
 threshold = 50
-style = "bold bg:mono4 fg:color_yellow"
+style = "bold bg:mono5 fg:color_bright_yellow"
 discharging_symbol = "󰁾"
 charging_symbol = "󰢝"
 
 [[battery.display]]
 threshold = 60
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰁿"
 charging_symbol = "󰂉"
 
 [[battery.display]]
 threshold = 70
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰂀"
 charging_symbol = "󰢞"
 
 [[battery.display]]
 threshold = 80
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰂁"
 charging_symbol = "󰂊"
 
 [[battery.display]]
 threshold = 90
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰂂"
 charging_symbol = "󰂋"
 
 [[battery.display]]
-style = "bold bg:mono4 fg:color_green"
+style = "bold bg:mono5 fg:color_green"
 discharging_symbol = "󰁹"
 charging_symbol = "󰂅"
 threshold = 100
@@ -297,8 +457,8 @@ threshold = 100
 # New line character
 [character]
 success_symbol = '[󰅂](bold fg:syntax_accent)'
-error_symbol = '[](bold fg:color_red1)'
+error_symbol = '[](bold fg:color_bright_red)'
 vimcmd_symbol = '[󰅁](bold fg:syntax_accent)'
-vimcmd_replace_one_symbol = '[󰅁](bold fg:color_purple)'
-vimcmd_replace_symbol = '[󰅁](bold fg:color_purple)'
-vimcmd_visual_symbol = '[󰅁](bold fg:color_yellow)'
+vimcmd_replace_one_symbol = '[󰅁](bold fg:color_magenta)'
+vimcmd_replace_symbol = '[󰅁](bold fg:color_magenta)'
+vimcmd_visual_symbol = '[󰅁](bold fg:color_bright_yellow)'
