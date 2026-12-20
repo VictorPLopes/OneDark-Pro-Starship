@@ -10,6 +10,7 @@ $directory\
 [](fg:color_yellow bg:color_bright_yellow)\
 $git_branch\
 $git_status\
+$git_metrics\
 [](fg:color_bright_yellow bg:color_green)\
 $c\
 $dotnet\
@@ -45,11 +46,17 @@ $rlang\
 $ruby\
 $swift\
 $typst\
+$solidity\
+$cobol\
+$fennel\
+$fortran\
+$package\
 [](fg:color_green bg:color_cyan)\
 $docker_context\
 [ ](color_cyan)\
 $fill\
 ([ ](mono5)\
+$cmd_duration\
 $time\
 $battery\
 [](mono5))\
@@ -151,11 +158,11 @@ truncation_symbol = "…/"
 
 # Sets the custom symbols for directories.
 [directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = "󰝚 "
-"Pictures" = " "
-"Developer" = "󰲋 "
+"Documents" = "󰈙"
+"Downloads" = ""
+"Music" = "󰝚"
+"Pictures" = ""
+"Developer" = "󰲋"
 
 # Module that displays the current git branch.
 [git_branch]
@@ -168,6 +175,13 @@ format = '[[ $symbol $branch ](fg:syntax_bg bg:color_bright_yellow)]($style)'
 style = "bg:color_bright_yellow"
 format = '[[($all_status$ahead_behind )](fg:syntax_bg bg:color_bright_yellow)]($style)'
 
+# Module that displays the number of added/deleted lines in the git repo.
+[git_metrics]
+disabled = false
+added_style = "bold fg:syntax_bg bg:color_bright_yellow"
+deleted_style = "bold fg:syntax_bg bg:color_bright_yellow"
+format = '([+$added ]($added_style))([-$deleted ]($deleted_style))'
+
 # Language specific modules
 [nodejs]
 symbol = ""
@@ -175,7 +189,7 @@ style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [c]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
@@ -195,57 +209,57 @@ style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [php]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [java]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [kotlin]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [haskell]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [python]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [elixir]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [elm]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [gradle]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [julia]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [nim]
-symbol = "󰆥 "
+symbol = "󰆥"
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
 [scala]
-symbol = " "
+symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol ($version) ](fg:syntax_bg bg:color_green)]($style)'
 
@@ -324,9 +338,35 @@ symbol = ""
 style = "bg:color_green"
 format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
 
+[solidity]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[cobol]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[fennel]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+[fortran]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
+# Module that displays the current package version (package.json / *.csproj / Cargo.toml).
+[package]
+symbol = "󰏓"
+style = "bg:color_green"
+format = '[[ $symbol( $version) ](fg:syntax_bg bg:color_green)]($style)'
+
 # Module that displays the docker context.
 [docker_context]
-symbol = " "
+symbol = ""
 style = "bg:color_cyan"
 format = '[[ $symbol( $context) ](fg:syntax_bg bg:color_cyan)]($style)'
 
@@ -334,10 +374,16 @@ format = '[[ $symbol( $context) ](fg:syntax_bg bg:color_cyan)]($style)'
 [fill]
 symbol = " "
 
+# Module that displays how long the last command took.
+[cmd_duration]
+min_time = 2000                                                      # Only show for commands slower than this (ms)
+style = "bg:mono5"
+format = '[[  $duration ](fg:color_bright_yellow bg:mono5)]($style)'
+
 # Module that displays the time.
 [time]
 disabled = false                                        # Disabled by default
-use_12hr = false                                        # Enable for 12h format
+use_12hr = false                                         # Enable for 12h format
 style = "bg:mono5"
 format = '[[ 󰥔 $time ](fg:syntax_fg bg:mono5)]($style)'
 
